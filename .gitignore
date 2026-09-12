@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+package-lock.json
+package.json
+
+# Build outputs & caches
+dist/
+build/
+.cache/
+
+# React scratch files
+src/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+*.code-workspace
+.vscode/
+.idea/

@@ -1,40 +1,1357 @@
-body
-{
-   background-image: url("abs.jpg");
-   background-size : cover;
-   font-family: monospace;
-}
-.heading
-{
-   text-align: center;
-   color: rgb(186, 27, 151);
-   background-color: rgb(17, 16, 66);
-   padding: 20px;/* how thick you want the box to be */
-   border-radius: 36px;
-   border-style: solid;
-   border-width: 10px;
-   border-color: #9e04af;
-   
-}
-.white-grad , #contact , #projects{
-   background: linear-gradient(to bottom, darkblue, rgb(161, 5, 127));
-   padding: 20px;
-   border-radius: 15px;
-   border: 2px solid black;
-   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-   margin: 20px auto;
-   max-width: 800px;
-   color: white;
-}
-a
-{
-   color: yellow;
-   text-decoration: none;
+/* ==========================================================================
+   DIVERSION.TECH INSPIRED PORTFOLIO DESIGN SYSTEM
+   - Ultra-responsive: Desktop (1440px+), Laptops (1024px-1366px), Tablets, Mobile
+   - Neo-brutalist retro cyber aesthetic (Cream #fcfbe8, Bold Yellow #fee12b, Electric Red #de2e2e, Cyan #01b8fa, Charcoal #30302d)
+   - Super-smooth Apple/iOS spring physics, buttery damping curves & micro-interactions
+   ========================================================================== */
+
+:root {
+  /* Diversion 2k26 Signature Colors */
+  --c-bg-cream: #fcfbe8;
+  --c-yellow: #fee12b;
+  --c-red: #de2e2e;
+  --c-red-dark: #c70e0e;
+  --c-cyan: #01b8fa;
+  --c-charcoal: #30302d;
+  --c-dark-surface: #1e1e1b;
+  --c-white: #ffffff;
+  --c-black: #121211;
+
+  /* Typography */
+  --font-pixel: 'Jersey 15', monospace, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Neo-Brutalist Hard Shadows */
+  --shadow-retro: 6px 6px 0px var(--c-black);
+  --shadow-retro-lg: 10px 10px 0px var(--c-black);
+  --shadow-retro-hover: 2px 2px 0px var(--c-black);
+  --shadow-island: 0 16px 36px rgba(0, 0, 0, 0.16);
+
+  /* iOS Spring Curves & Transitions */
+  --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ios-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --ios-duration: 0.4s;
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 64px;
+  --radius-card: 28px;
+  --radius-pill: 9999px;
+  --radius-btn: 14px;
 }
 
-.footer
-{
-   background-color: darkslategrey;
-   padding: 20px;
-   color: white;
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 3.5rem);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.diversion-theme {
+  background-color: var(--c-bg-cream);
+  color: var(--c-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Retro Animated Background & Grid Pattern
+   ========================================================================== */
+.retro-grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(var(--c-charcoal) 1px, transparent 1px),
+    radial-gradient(var(--c-charcoal) 1px, var(--c-bg-cream) 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.retro-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 1.2s var(--ios-ease);
+}
+
+.blob-red {
+  width: 480px;
+  height: 480px;
+  background: var(--c-red);
+  top: -100px;
+  right: -80px;
+}
+
+.blob-yellow {
+  width: 520px;
+  height: 520px;
+  background: var(--c-yellow);
+  top: 40%;
+  left: -150px;
+}
+
+.blob-cyan {
+  width: 420px;
+  height: 420px;
+  background: var(--c-cyan);
+  bottom: 5%;
+  right: 10%;
+}
+
+/* Custom Interactive Cursor (Fine Pointers) */
+@media (hover: hover) and (pointer: fine) {
+  body.diversion-theme {
+    cursor: default;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background-color: var(--c-red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s linear;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--c-charcoal);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s var(--spring-easing), height 0.25s var(--spring-easing), border-color 0.2s ease, transform 0.12s ease-out;
+  }
+
+  .cursor-ring.active {
+    width: 54px;
+    height: 54px;
+    border-color: var(--c-red);
+    background-color: rgba(222, 46, 46, 0.1);
+  }
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .cursor-dot, .cursor-ring {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Container & Layout
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3.5vw, 2.75rem);
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+  position: relative;
+}
+
+/* ==========================================================================
+   Marquee Tickers (Diversion High-Energy Strips)
+   ========================================================================== */
+.top-marquee-bar {
+  background-color: var(--c-black);
+  color: var(--c-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.5rem 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1001;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 2rem;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.top-marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.strip-ticker {
+  background: var(--c-black);
+  color: var(--c-bg-cream);
+  padding: 0.85rem 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  border-top: 4px solid var(--c-black);
+  border-bottom: 4px solid var(--c-black);
+  transform: rotate(-1.2deg) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  margin: 2rem 0;
+  position: relative;
+  z-index: 5;
+}
+
+.strip-track {
+  display: inline-flex;
+  gap: 3rem;
+  animation: marqueeScrollRev 25s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes marqueeScrollRev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* ==========================================================================
+   iOS Floating Dynamic Island Navbar
+   ========================================================================== */
+.navbar-wrapper {
+  position: fixed;
+  top: 2.2rem;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.ios-island-nav {
+  pointer-events: auto;
+  background: rgba(252, 251, 232, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 3px solid var(--c-black);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-retro);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.4rem 0.6rem 0.4rem 1.25rem;
+  max-width: 900px;
+  width: 100%;
+  transition: all var(--ios-duration) var(--spring-easing);
+}
+
+.ios-island-nav.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 8px 8px 0px var(--c-black);
+  transform: translateY(-2px);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-family: var(--font-pixel);
+  font-size: 1.75rem;
+  color: var(--c-black);
+}
+
+.pixel-badge {
+  background: var(--c-red);
+  color: var(--c-white);
+  padding: 0.15rem 0.6rem;
+  border-radius: 8px;
+  border: 2px solid var(--c-black);
+  font-size: 1.35rem;
+  box-shadow: 2px 2px 0px var(--c-black);
+}
+
+.brand-text {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.island-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0.35rem;
+}
+
+.island-link {
+  text-decoration: none;
+  color: var(--c-charcoal);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  transition: all 0.25s var(--spring-easing);
+}
+
+.island-link:hover, .island-link.active {
+  background-color: var(--c-black);
+  color: var(--c-yellow);
+  transform: scale(1.05);
+}
+
+.nav-cta-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-toggle-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: var(--c-black);
+  border: 2px solid var(--c-black);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle-btn span {
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--c-white);
+  border-radius: 2px;
+  transition: transform 0.3s var(--spring-easing);
+}
+
+/* ==========================================================================
+   Neo-Brutalist Buttons with iOS Spring Tactility
+   ========================================================================== */
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-pixel);
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 3px solid var(--c-black);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-retro);
+  cursor: pointer;
+  transition: transform 0.2s var(--spring-easing), box-shadow 0.2s var(--spring-easing), background-color 0.2s ease;
+  user-select: none;
+  position: relative;
+  white-space: nowrap;
+}
+
+.retro-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--c-black);
+}
+
+.retro-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px var(--c-black);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.95rem;
+  font-size: 1.25rem;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0px var(--c-black);
+}
+
+.btn-sm:hover {
+  box-shadow: 5px 5px 0px var(--c-black);
+}
+
+.btn-lg {
+  padding: 0.85rem 2rem;
+  font-size: 1.65rem;
+}
+
+.btn-red {
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+
+.btn-red:hover {
+  background-color: #f03e3e;
+}
+
+.btn-yellow {
+  background-color: var(--c-yellow);
+  color: var(--c-black);
+}
+
+.btn-yellow:hover {
+  background-color: #ffea52;
+}
+
+.btn-white {
+  background-color: var(--c-white);
+  color: var(--c-black);
+}
+
+.btn-black {
+  background-color: var(--c-black);
+  color: var(--c-white);
+}
+
+.btn-black:hover {
+  background-color: #262624;
+}
+
+/* ==========================================================================
+   Hero Section: Diversion 2K26 High Impact
+   ========================================================================== */
+.hero-section {
+  min-height: 94vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--nav-height) + 5rem);
+  padding-bottom: 4rem;
+  position: relative;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--c-black);
+  color: var(--c-white);
+  border: 2px solid var(--c-black);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  box-shadow: 4px 4px 0px var(--c-yellow);
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulseAnim 2s infinite ease-in-out;
+}
+
+@keyframes pulseAnim {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+
+.hero-pixel-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(4.5rem, 11vw, 9.5rem);
+  line-height: 0.88;
+  color: var(--c-black);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.08);
+}
+
+.retro-highlight-red {
+  background-color: var(--c-red);
+  color: var(--c-white);
+  padding: 0.05rem 0.6rem;
+  border-radius: 16px;
+  border: 4px solid var(--c-black);
+  box-shadow: 6px 6px 0px var(--c-black);
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}
+
+.retro-highlight-yellow {
+  background-color: var(--c-yellow);
+  color: var(--c-black);
+  padding: 0.05rem 0.6rem;
+  border-radius: 16px;
+  border: 4px solid var(--c-black);
+  box-shadow: 6px 6px 0px var(--c-black);
+  display: inline-block;
+  transform: rotate(1.2deg);
+}
+
+.hero-nickname-card {
+  position: relative;
+  background: var(--c-white);
+  border: 3.5px solid var(--c-black);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-retro);
+  margin-bottom: 2.25rem;
+  max-width: 720px;
+}
+
+.sticker-tag {
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  padding: 0.15rem 0.75rem;
+  border: 2.5px solid var(--c-black);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0px var(--c-black);
+  font-weight: 700;
+}
+
+.sticker-yellow {
+  background: var(--c-yellow);
+  color: var(--c-black);
+  transform: rotate(-3deg);
+}
+
+.hero-tagline {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 600;
+  color: var(--c-charcoal);
+  line-height: 1.45;
+}
+
+.hero-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--c-white);
+  border: 2.5px solid var(--c-black);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--c-black);
+  text-decoration: none;
+  box-shadow: 3px 3px 0px var(--c-black);
+  transition: all 0.25s var(--spring-easing);
+}
+
+.social-chip:hover {
+  background-color: var(--c-yellow);
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0px var(--c-black);
+}
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+.section-title-wrap {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.pixel-subtitle {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--c-red);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.35rem;
+}
+
+.pixel-heading {
+  font-family: var(--font-pixel);
+  font-size: clamp(3rem, 6.5vw, 5.5rem);
+  color: var(--c-black);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.section-caption {
+  font-size: 1.1rem;
+  color: #555550;
+  font-weight: 500;
+  margin-top: 0.75rem;
+}
+
+/* ==========================================================================
+   Retro Bento Grid (About Section)
+   ========================================================================== */
+.retro-bento-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+}
+
+.retro-card {
+  position: relative;
+  border: 3.5px solid var(--c-black);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-retro-lg);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--c-white);
+  transition: transform 0.35s var(--spring-easing), box-shadow 0.35s var(--spring-easing);
+  overflow: hidden;
+}
+
+.retro-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 14px 14px 0px var(--c-black);
+}
+
+.card-yellow {
+  background-color: var(--c-yellow);
+  color: var(--c-black);
+}
+
+.card-red {
+  background-color: var(--c-red);
+  color: var(--c-white);
+}
+
+.card-cyan {
+  background-color: var(--c-cyan);
+  color: var(--c-black);
+  grid-column: span 2;
+}
+
+.card-dark {
+  background-color: var(--c-dark-surface);
+  color: var(--c-white);
+}
+
+.card-inner-tape {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: var(--c-black);
+  color: var(--c-yellow);
+  padding: 0.2rem 0.75rem;
+  border-radius: 6px;
+  border: 2px solid var(--c-black);
+}
+
+.tape-dark {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+
+.card-headline {
+  font-family: var(--font-pixel);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.03em;
+}
+
+.card-body-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.card-body-text:last-of-type {
+  margin-bottom: 1.75rem;
+}
+
+.card-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.bubble-tag {
+  background: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Academic Scores in Hall of Fame Card */
+.score-block {
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  position: relative;
+  transition: transform 0.25s var(--spring-easing);
+}
+
+.score-block:hover {
+  transform: scale(1.02);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.score-number {
+  font-family: var(--font-pixel);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--c-yellow);
+  letter-spacing: 0.02em;
+}
+
+.score-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--c-white);
+  margin-top: 0.2rem;
+}
+
+.score-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--c-yellow);
+  color: var(--c-black);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--c-black);
+}
+
+/* ==========================================================================
+   Education Timeline Section
+   ========================================================================== */
+.retro-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.retro-timeline-card {
+  background: var(--c-white);
+  border: 3.5px solid var(--c-black);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-retro-lg);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  position: relative;
+  transition: transform 0.35s var(--spring-easing), box-shadow 0.35s var(--spring-easing);
+}
+
+.retro-timeline-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 14px 14px 0px var(--c-black);
+}
+
+.timeline-badge-pill {
+  display: inline-block;
+  background: var(--c-red);
+  color: var(--c-white);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--c-black);
+  margin-bottom: 0.85rem;
+}
+
+.pill-yellow {
+  background: var(--c-yellow);
+  color: var(--c-black);
+}
+
+.timeline-date-stamp {
+  font-family: var(--font-pixel);
+  font-size: 1.35rem;
+  color: #777770;
+  letter-spacing: 0.05em;
+}
+
+.timeline-h3 {
+  font-family: var(--font-pixel);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  color: var(--c-black);
+  line-height: 1.05;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.institution-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--c-red);
+  text-decoration: none;
+  border-bottom: 2px dashed var(--c-red);
+  padding-bottom: 2px;
+  transition: all 0.2s ease;
+  margin-bottom: 1rem;
+}
+
+.institution-link:hover {
+  color: var(--c-black);
+  border-bottom-color: var(--c-black);
+}
+
+.timeline-notes {
+  font-size: 1.05rem;
+  color: var(--c-charcoal);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Skills Matrix (Neo-Brutalist Pill Grid)
+   ========================================================================== */
+.skills-retro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.85rem;
+}
+
+.category-icon {
+  font-size: 1.5rem;
+}
+
+.category-title {
+  font-family: var(--font-pixel);
+  font-size: 1.85rem;
+  letter-spacing: 0.04em;
+  color: var(--c-yellow);
+}
+
+.pills-collection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ios-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--c-white);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s var(--spring-easing);
+  cursor: default;
+}
+
+.ios-skill-chip:hover {
+  background-color: var(--c-yellow);
+  color: var(--c-black);
+  border-color: var(--c-black);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 4px 4px 0px var(--c-black);
+}
+
+.chip-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--c-cyan);
+  border-radius: 50%;
+}
+
+.ios-skill-chip:hover .chip-dot {
+  background-color: var(--c-red);
+}
+
+/* ==========================================================================
+   Projects Section (Poster Cards)
+   ========================================================================== */
+.projects-retro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.project-poster {
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  border: 2px solid var(--c-black);
+  background: var(--c-black);
+  color: var(--c-yellow);
+  margin-bottom: 1.25rem;
+}
+
+.badge-white {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+
+.poster-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.project-headline {
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  line-height: 1.05;
+  color: var(--c-black);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+.project-summary {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+  flex: 1;
+}
+
+.text-white-dim {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.project-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.project-chips span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1.5px solid var(--c-black);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.chips-light span {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--c-white);
+  color: var(--c-white);
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Contact Section (Giant Neo-brutalist Banner)
+   ========================================================================== */
+.contact-banner {
+  background: var(--c-white);
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.banner-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--c-black);
+  color: var(--c-white);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+}
+
+.contact-giant-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--c-black);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.contact-subtitle {
+  font-size: 1.15rem;
+  color: #555550;
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+}
+
+.email-copy-island {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--c-bg-cream);
+  border: 3.5px solid var(--c-black);
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 0.85rem 0.6rem 1.75rem;
+  box-shadow: var(--shadow-retro);
+  margin-bottom: 2.5rem;
+  max-width: 100%;
+}
+
+.email-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.email-prefix {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--c-red);
+}
+
+.email-address {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 700;
+  color: var(--c-black);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.social-tiles-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.social-tile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--c-black);
+  color: var(--c-white);
+  border: 3px solid var(--c-black);
+  padding: 0.75rem 1.65rem;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  font-family: var(--font-pixel);
+  font-size: 1.45rem;
+  letter-spacing: 0.05em;
+  box-shadow: 4px 4px 0px var(--c-yellow);
+  transition: transform 0.25s var(--spring-easing), box-shadow 0.25s var(--spring-easing), background-color 0.2s ease;
+}
+
+.social-tile-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px var(--c-yellow);
+  background-color: #222220;
+}
+
+/* ==========================================================================
+   Neo-Brutalist Footer
+   ========================================================================== */
+.diversion-footer {
+  border-top: 4px solid var(--c-black);
+  background-color: var(--c-black);
+  color: var(--c-white);
+  padding: 2.75rem 0;
+  margin-top: 3rem;
+  position: relative;
+  z-index: 5;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-pixel-logo {
+  font-family: var(--font-pixel);
+  font-size: 2.5rem;
+  color: var(--c-yellow);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.footer-copyright {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #999990;
+}
+
+.footer-copyright strong {
+  color: var(--c-white);
+}
+
+.jump-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 1.35rem;
+  color: var(--c-yellow);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--c-yellow);
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 0px var(--c-yellow);
+  transition: all 0.2s var(--spring-easing);
+}
+
+.jump-top-btn:hover {
+  background: var(--c-yellow);
+  color: var(--c-black);
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 0px var(--c-white);
+}
+
+/* ==========================================================================
+   iOS Dynamic Spring Toast Notification
+   ========================================================================== */
+.ios-toast {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-140%) scale(0.9);
+  background: rgba(18, 18, 17, 0.94);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  color: var(--c-white);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.75rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 10002;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.45s var(--spring-easing), opacity 0.3s ease;
+}
+
+.ios-toast.active {
+  transform: translateX(-50%) translateY(0) scale(1);
+  opacity: 1;
+}
+
+.toast-indicator {
+  width: 9px;
+  height: 9px;
+  background-color: var(--c-yellow);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--c-yellow);
+}
+
+/* ==========================================================================
+   iOS Scroll Reveal Keyframe / Spring Classes
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px) scale(0.98);
+  transition: opacity 0.7s var(--ios-ease), transform 0.7s var(--spring-easing);
+  will-change: transform, opacity;
+}
+
+.reveal-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.spring-in {
+  animation: springEntry 0.9s var(--spring-easing) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+@keyframes springEntry {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Responsive Adaptations: Laptops, Desktops, Tablets, Mobile
+   ========================================================================== */
+
+/* Laptops & Small Desktops (1024px to 1366px) */
+@media (max-width: 1280px) {
+  .projects-retro-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-retro-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .retro-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-cyan {
+    grid-column: span 1;
+  }
+}
+
+/* Tablets (768px to 1023px) */
+@media (max-width: 1023px) {
+  .hero-pixel-title {
+    font-size: clamp(4rem, 13vw, 7.5rem);
+  }
+
+  .projects-retro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-retro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Devices (Under 768px) */
+@media (max-width: 767px) {
+  .navbar-wrapper {
+    top: 1rem;
+  }
+
+  .ios-island-nav {
+    border-radius: 20px;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .island-menu {
+    position: fixed;
+    top: calc(var(--nav-height) + 2rem);
+    left: 1rem;
+    right: 1rem;
+    background: rgba(252, 251, 232, 0.98);
+    backdrop-filter: blur(25px);
+    border: 3.5px solid var(--c-black);
+    border-radius: 20px;
+    padding: 1.75rem;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: var(--shadow-retro-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px) scale(0.95);
+    transition: all 0.35s var(--spring-easing);
+  }
+
+  .island-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .menu-toggle-btn {
+    display: flex;
+  }
+
+  .hero-pixel-title {
+    font-size: 4rem;
+    line-height: 0.92;
+  }
+
+  .email-copy-island {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
 }

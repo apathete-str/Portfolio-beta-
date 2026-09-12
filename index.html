@@ -1,52 +1,454 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>
-         ANSHUMAN RAY
-      </title>
-      <link rel="stylesheet" href="styles.css"> 
-      <script src="script.js" defer></script>
-</head>     
-<body>
-      <header>
-            <div class="heading"><p><h1>Hii !! </h1></p>
-            <p> <h3>I am <h2>Anshuman Ray,</h2></h3> you can call me just "ray". :)</p></div>
-      </header>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Portfolio of Anshuman Ray (ray) - CS Undergrad at St. Xavier's College Kolkata. High-energy, pixel-craft, systems & web developer." />
+  <title>Anshuman Ray &bull; [RAY.DEV] 2K26 Portfolio</title>
 
-      <section id="about">
-         <div class="white-grad">
-            <h2>About Me</h2>
-            <hr>
-            <p><h2>Education</h2>
-                  <hr>
-               <h3>SCHOOLING</h3>
-            I did my schooling from<a href="https://calcuttapublicschool.in/web-en/" target="_blank"> Calcutta Public School, Baguiati.</a><h5>(Not popular, not great but still in heart.)</h5></p><p><h3>COLLEGE</h3>Currently, I am pursuing my Major in Computer Science from <a href="https://sxccal.edu/ target="_blank">St. Xavier's College, Kolkata.</a><h5>(Lowkey, loving and living it fr. )</h5></p>
-            <hr>
-            <p><h3>Marks</h3><h5>(feel free to criticize, YOU MORON)</h5>
-                  <ul>
-                        <li><bold>  ICSE EXAMINATION MARKS- </bold><italic>93.8%</italic></li>
-                        <li><bold>  ISC EXAMINATION MARKS- </bold><italic>95%</italic></li>
-                  </ul></p>
-            <h2></h2>
+  <!-- Google Fonts: Jersey 15 (Diversion display font), Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="diversion-theme">
+  <!-- Interactive custom cursor for desktop -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Background Animated Retro Grid & Blobs -->
+  <div class="retro-grid-bg" aria-hidden="true"></div>
+  <div class="retro-blob blob-red" aria-hidden="true"></div>
+  <div class="retro-blob blob-yellow" aria-hidden="true"></div>
+  <div class="retro-blob blob-cyan" aria-hidden="true"></div>
+
+  <!-- Top Announcement Marquee Ticker -->
+  <div class="top-marquee-bar" aria-label="Announcement ticker">
+    <div class="marquee-track">
+      <span>⚡ WELCOME TO RAY.DEV 2K26 //</span>
+      <span>COMPUTER SCIENCE MAJOR AT ST. XAVIER'S COLLEGE KOLKATA //</span>
+      <span>OPEN FOR COLLABS & INTERNSHIPS //</span>
+      <span>DISCOVER PROJECTS, CODE & ALGORITHMS //</span>
+      <span>⚡ WELCOME TO RAY.DEV 2K26 //</span>
+      <span>COMPUTER SCIENCE MAJOR AT ST. XAVIER'S COLLEGE KOLKATA //</span>
+      <span>OPEN FOR COLLABS & INTERNSHIPS //</span>
+      <span>DISCOVER PROJECTS, CODE & ALGORITHMS //</span>
+    </div>
+  </div>
+
+  <!-- Floating Island Navbar (iOS Dynamic Island Style) -->
+  <header class="navbar-wrapper">
+    <nav class="ios-island-nav" id="island-nav" aria-label="Main Navigation">
+      <a href="#hero" class="nav-brand">
+        <span class="pixel-badge">RAY</span>
+        <span class="brand-text">2K26</span>
+      </a>
+
+      <ul class="island-menu" id="island-menu">
+        <li><a href="#about" class="island-link">ABOUT</a></li>
+        <li><a href="#education" class="island-link">ACADEMICS</a></li>
+        <li><a href="#skills" class="island-link">TECH-STACK</a></li>
+        <li><a href="#projects" class="island-link">PROJECTS</a></li>
+        <li><a href="#contact" class="island-link">CONNECT</a></li>
+      </ul>
+
+      <div class="nav-cta-wrap">
+        <a href="#contact" class="retro-btn btn-sm btn-yellow">TALK TO ME</a>
+        <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Diversion Hero Style -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        
+        <div class="hero-pill-badge spring-in">
+          <span class="pulse-dot"></span>
+          <span>WEST BENGAL &bull; ST. XAVIER'S COLLEGE &bull; B.SC CS MAJOR</span>
+        </div>
+
+        <!-- Giant Pixel Retro Title -->
+        <h1 class="hero-pixel-title spring-in delay-1">
+          ANSHUMAN <span class="retro-highlight-red">RAY</span>
+        </h1>
+
+        <div class="hero-nickname-card spring-in delay-2">
+          <div class="sticker-tag sticker-yellow">ALIAS: "RAY"</div>
+          <p class="hero-tagline">
+            Turning caffeine & curiosity into scalable software, crisp algorithms, and punchy web experiences.
+          </p>
+        </div>
+
+        <div class="hero-action-row spring-in delay-3">
+          <a href="#projects" class="retro-btn btn-lg btn-red">
+            <span>EXPLORE WORK</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="retro-btn btn-lg btn-white">
+            <span>GET IN TOUCH</span>
+          </a>
+        </div>
+
+        <!-- Social Badges Row -->
+        <div class="hero-badges-row spring-in delay-4">
+          <a href="https://github.com/apathete-str" target="_blank" rel="noopener noreferrer" class="social-chip" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GITHUB</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/anshuman-ray-5b4b25224/" target="_blank" rel="noopener noreferrer" class="social-chip" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LINKEDIN</span>
+          </a>
+
+          <a href="https://www.instagram.com/ansray.25/" target="_blank" rel="noopener noreferrer" class="social-chip" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            <span>INSTAGRAM</span>
+          </a>
+
+          <a href="mailto:rayanshuman4@gmail.com" class="social-chip" title="Direct Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>EMAIL</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER MARQUEE -->
+    <div class="strip-ticker strip-black" aria-hidden="true">
+      <div class="strip-track">
+        <span>★ CS MAJOR @ SXC ★ ICSE 93.8% ★ ISC 95% ★ C++ & JAVA ★ REACT & MODERN WEB ★ SYSTEM DESIGN ★ ALGORITHMIC RIGOR ★</span>
+        <span>★ CS MAJOR @ SXC ★ ICSE 93.8% ★ ISC 95% ★ C++ & JAVA ★ REACT & MODERN WEB ★ SYSTEM DESIGN ★ ALGORITHMIC RIGOR ★</span>
+      </div>
+    </div>
+
+    <!-- ABOUT & STATS SECTION (Retro Card Layout) -->
+    <section id="about" class="section">
+      <div class="container">
+        
+        <div class="section-title-wrap reveal-on-scroll">
+          <span class="pixel-subtitle">01 // WHO IS RAY?</span>
+          <h2 class="pixel-heading">ABOUT <span class="retro-highlight-yellow">ME</span></h2>
+        </div>
+
+        <div class="retro-bento-grid">
+          <!-- Big Feature Card -->
+          <div class="retro-card card-yellow bento-wide reveal-on-scroll">
+            <div class="card-inner-tape">PROFILE</div>
+            <h3 class="card-headline">THE CS ODYSSEY</h3>
+            <p class="card-body-text">
+              I'm an undergraduate Computer Science major at <strong>St. Xavier's College, Kolkata</strong> with a passion for software craftsmanship, algorithm design, and modern interactive web engineering.
+            </p>
+            <p class="card-body-text">
+              Inspired by vibrant hacker culture and modern, tactile UI like Diversion 2K26, I build systems that don't just function smoothly—they feel punchy, responsive, and alive.
+            </p>
+            <div class="card-tags-row">
+              <span class="bubble-tag">KOLKATA, WB</span>
+              <span class="bubble-tag">BUILDER</span>
+              <span class="bubble-tag">DSA ENTHUSIAST</span>
             </div>
-      </section>
+          </div>
 
-      <section id="projects">
-            <h2>Projects</h2>
-            <p>Here are some of my recent projects:</p>
-            <!-- Project details will go here -->
-      </section>
+          <!-- Academic Honors Card -->
+          <div class="retro-card card-red bento-tall reveal-on-scroll">
+            <div class="card-inner-tape tape-dark">HALL OF SCORES</div>
+            <h3 class="card-headline text-white">ACADEMIC HONORS</h3>
+            
+            <div class="score-block">
+              <div class="score-number">95.0%</div>
+              <div class="score-label">ISC Examination (Class 12)</div>
+              <span class="score-pill">DISTINCTION</span>
+            </div>
 
-      <section id="contact">
-            <h2>Contact Me</h2>
-            <p>You can reach me at: <a href="mailto:rayanshuman4@gmail.com" target="_blank">Email Me</a></p>
-            <p> You can follow me on <a href="https://www.instagram.com/ansray.25/" target="_blank">Insta.</a></p>
-            <p> You can also connect with me on <a href="https://www.linkedin.com/in/anshuman-ray-5b4b25224/" target="_blank">LinkedIn.</a></p>
-      </section>  
-      <footer><div class="footer">
-            <p>&copy; 2024 Anshuman Ray<h5>(Don't Judge, I am just a newbie :)</h5></p>  </div>   
-      </footer>
-</body>  
+            <div class="score-block">
+              <div class="score-number">93.8%</div>
+              <div class="score-label">ICSE Examination (Class 10)</div>
+              <span class="score-pill">DISTINCTION</span>
+            </div>
+
+            <div class="score-block">
+              <div class="score-number">SXC</div>
+              <div class="score-label">St. Xavier's College Kolkata</div>
+              <span class="score-pill">MAJOR IN CS</span>
+            </div>
+          </div>
+
+          <!-- Philosophy Card -->
+          <div class="retro-card card-cyan bento-third reveal-on-scroll">
+            <div class="card-inner-tape">MINDSET</div>
+            <h3 class="card-headline">WHY TECH?</h3>
+            <p class="card-body-text">
+              Computers are the most versatile canvas ever invented. Writing clean code and seeing complex systems click together in real-time is purely unmatched.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION TRAJECTORY SECTION -->
+    <section id="education" class="section bg-pattern-section">
+      <div class="container">
+        
+        <div class="section-title-wrap reveal-on-scroll">
+          <span class="pixel-subtitle">02 // PEDIGREE & TRAJECTORY</span>
+          <h2 class="pixel-heading">ACADEMIC <span class="retro-highlight-red">ROOTS</span></h2>
+        </div>
+
+        <div class="retro-timeline">
+          <!-- Item 1: St. Xavier's -->
+          <div class="retro-timeline-card reveal-on-scroll">
+            <div class="timeline-badge-pill">PRESENT &bull; UNDERGRAD</div>
+            <div class="timeline-content-box">
+              <div class="timeline-date-stamp">2023 - PRESENT</div>
+              <h3 class="timeline-h3">B.Sc. Computer Science (Major)</h3>
+              <a href="https://sxccal.edu/" target="_blank" rel="noopener noreferrer" class="institution-link">
+                ST. XAVIER'S COLLEGE, KOLKATA
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <p class="timeline-notes">
+                Deep-diving into core computing foundations: Data Structures & Algorithms, Systems Architecture, OOP with Java/C++, DBMS, and Discrete Mathematics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Calcutta Public School -->
+          <div class="retro-timeline-card reveal-on-scroll">
+            <div class="timeline-badge-pill pill-yellow">HIGH SCHOOL &bull; ISC & ICSE</div>
+            <div class="timeline-content-box">
+              <div class="timeline-date-stamp">GRADUATED</div>
+              <h3 class="timeline-h3">Secondary & Higher Secondary</h3>
+              <a href="https://calcuttapublicschool.in/web-en/" target="_blank" rel="noopener noreferrer" class="institution-link">
+                CALCUTTA PUBLIC SCHOOL, BAGUIATI
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <p class="timeline-notes">
+                Secured 95% in ISC and 93.8% in ICSE. Built early rigor in calculus, logic design, physics, and computer applications.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX: Punchy Diversion Pill Grid -->
+    <section id="skills" class="section">
+      <div class="container">
+        
+        <div class="section-title-wrap reveal-on-scroll">
+          <span class="pixel-subtitle">03 // ARSENAL</span>
+          <h2 class="pixel-heading">SKILLS &amp; <span class="retro-highlight-yellow">STACK</span></h2>
+        </div>
+
+        <div class="skills-retro-grid">
+          <!-- Languages -->
+          <div class="retro-card card-dark reveal-on-scroll">
+            <div class="category-header">
+              <span class="category-icon">⚡</span>
+              <h3 class="category-title">LANGUAGES</h3>
+            </div>
+            <div class="pills-collection">
+              <div class="ios-skill-chip"><span class="chip-dot"></span>C / C++</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Java</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>JavaScript (ES6+)</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Python</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>SQL</div>
+            </div>
+          </div>
+
+          <!-- Web & UI/UX -->
+          <div class="retro-card card-dark reveal-on-scroll">
+            <div class="category-header">
+              <span class="category-icon">🎨</span>
+              <h3 class="category-title">WEB &amp; FRONTEND</h3>
+            </div>
+            <div class="pills-collection">
+              <div class="ios-skill-chip"><span class="chip-dot"></span>React.js</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>HTML5 &amp; Modern CSS</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Responsive Layouts</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>DOM Animations</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>UI/UX Prototyping</div>
+            </div>
+          </div>
+
+          <!-- Tools & Fundamentals -->
+          <div class="retro-card card-dark reveal-on-scroll">
+            <div class="category-header">
+              <span class="category-icon">🛠</span>
+              <h3 class="category-title">TOOLS &amp; CONCEPTS</h3>
+            </div>
+            <div class="pills-collection">
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Git &amp; GitHub</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Linux / Bash CLI</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Data Structures (DSA)</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>Object-Oriented Design</div>
+              <div class="ios-skill-chip"><span class="chip-dot"></span>VS Code</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION: Vibrant Poster-Style Cards -->
+    <section id="projects" class="section">
+      <div class="container">
+        
+        <div class="section-title-wrap reveal-on-scroll">
+          <span class="pixel-subtitle">04 // CODE WORKSHOP</span>
+          <h2 class="pixel-heading">FEATURED <span class="retro-highlight-red">PROJECTS</span></h2>
+          <p class="section-caption">High-energy engineering explorations with real code.</p>
+        </div>
+
+        <div class="projects-retro-grid">
+          <!-- Project Card 1 -->
+          <div class="retro-card project-poster card-yellow reveal-on-scroll">
+            <div class="poster-badge">DEPLOYED &bull; 2K26</div>
+            <div class="poster-icon">🚀</div>
+            <h3 class="project-headline">RAY.DEV 2K26 PORTFOLIO</h3>
+            <p class="project-summary">
+              A high-voltage, Diversion 2k26-inspired portfolio crafted with neo-brutalist aesthetics, fluid responsive layout for laptops/monitors, and buttery smooth iOS spring animations.
+            </p>
+            <div class="project-chips">
+              <span>HTML5</span>
+              <span>VANILLA CSS</span>
+              <span>SPRING PHYSICS</span>
+              <span>RESPONSIVE</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/apathete-str/Portfolio-beta-" target="_blank" rel="noopener noreferrer" class="retro-btn btn-sm btn-black">
+                <span>VIEW REPO</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="retro-card project-poster card-red reveal-on-scroll">
+            <div class="poster-badge badge-white">ALGORITHMS</div>
+            <div class="poster-icon text-white">⚡</div>
+            <h3 class="project-headline text-white">ALGO &amp; DSA VAULT</h3>
+            <p class="project-summary text-white-dim">
+              High-efficiency implementations and benchmarks for fundamental computer science algorithms: Graph traversals, Dynamic Programming, Trees, and Sorting in modern C++ and Java.
+            </p>
+            <div class="project-chips chips-light">
+              <span>C++20</span>
+              <span>JAVA</span>
+              <span>DATA STRUCTURES</span>
+              <span>OPTIMIZATION</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/apathete-str" target="_blank" rel="noopener noreferrer" class="retro-btn btn-sm btn-yellow">
+                <span>VIEW REPO</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div class="retro-card project-poster card-cyan reveal-on-scroll">
+            <div class="poster-badge">EXPERIMENTAL</div>
+            <div class="poster-icon">🎛</div>
+            <h3 class="project-headline">MODULAR REACT LABS</h3>
+            <p class="project-summary">
+              Interactive sandbox components built using modern React, micro-interactions, responsive states, and REST API consumers with strict UX feedback cycles.
+            </p>
+            <div class="project-chips">
+              <span>REACT</span>
+              <span>JAVASCRIPT</span>
+              <span>CSS ARCHITECTURE</span>
+              <span>API</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/apathete-str" target="_blank" rel="noopener noreferrer" class="retro-btn btn-sm btn-black">
+                <span>VIEW REPO</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION (Neo-brutalist Big Box) -->
+    <section id="contact" class="section">
+      <div class="container">
+        
+        <div class="retro-card contact-banner reveal-on-scroll">
+          <div class="banner-badge">LET'S BUILD TOGETHER</div>
+          <h2 class="contact-giant-title">
+            HAVE AN IDEA? <br />
+            <span class="retro-highlight-red">DROP A LINE.</span>
+          </h2>
+          <p class="contact-subtitle">
+            Whether you want to discuss algorithmic problems, build the next big web app, or just chat tech—my inbox is always buzzing!
+          </p>
+
+          <!-- Email Copy Box -->
+          <div class="email-copy-island">
+            <div class="email-text">
+              <span class="email-prefix">MAIL:</span>
+              <a href="mailto:rayanshuman4@gmail.com" class="email-address">rayanshuman4@gmail.com</a>
+            </div>
+            <button class="retro-btn btn-sm btn-yellow copy-trigger" id="copy-email-btn" aria-label="Copy Email">
+              <span class="btn-text">COPY</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <!-- Social Tiles Grid -->
+          <div class="social-tiles-row">
+            <a href="https://www.linkedin.com/in/anshuman-ray-5b4b25224/" target="_blank" rel="noopener noreferrer" class="social-tile-btn">
+              <span class="tile-icon">💼</span>
+              <span class="tile-name">LINKEDIN</span>
+            </a>
+            <a href="https://github.com/apathete-str" target="_blank" rel="noopener noreferrer" class="social-tile-btn">
+              <span class="tile-icon">🐙</span>
+              <span class="tile-name">GITHUB</span>
+            </a>
+            <a href="https://www.instagram.com/ansray.25/" target="_blank" rel="noopener noreferrer" class="social-tile-btn">
+              <span class="tile-icon">📸</span>
+              <span class="tile-name">INSTAGRAM</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Neo-Brutalist Footer -->
+  <footer class="diversion-footer">
+    <div class="container footer-inner">
+      <div class="footer-col-left">
+        <div class="footer-pixel-logo">RAY.DEV 2K26</div>
+        <p class="footer-copyright">
+          ENGINEERED WITH PASSION BY <strong>ANSHUMAN RAY</strong> &copy; <span id="year"></span>
+        </p>
+      </div>
+
+      <div class="footer-col-right">
+        <a href="#hero" class="jump-top-btn" aria-label="Back to Top">
+          <span>BACK TO TOP</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- iOS Dynamic Spring Toast -->
+  <div class="ios-toast" id="toast" role="alert" aria-live="polite">
+    <div class="toast-indicator"></div>
+    <span id="toast-message">Email copied to clipboard!</span>
+  </div>
+</body>
 </html>
