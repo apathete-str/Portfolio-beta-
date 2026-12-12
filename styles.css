@@ -6,7 +6,7 @@
    ========================================================================== */
 
 :root {
-  /* Diversion 2k26 Signature Colors */
+  /* Signature Neo-Brutalist Palette */
   --c-bg-cream: #fcfbe8;
   --c-yellow: #fee12b;
   --c-red: #de2e2e;
@@ -53,6 +53,7 @@ html {
   scroll-padding-top: calc(var(--nav-height) + 3.5rem);
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body.diversion-theme {
@@ -60,7 +61,7 @@ body.diversion-theme {
   color: var(--c-charcoal);
   font-family: var(--font-sans);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -440,7 +441,7 @@ body.diversion-theme {
 }
 
 /* ==========================================================================
-   Hero Section: Diversion 2K26 High Impact
+   Hero Section: High Impact
    ========================================================================== */
 .hero-section {
   min-height: 94vh;
@@ -1353,5 +1354,456 @@ body.diversion-theme {
     flex-direction: column;
     text-align: center;
     align-items: center;
+  }
+}
+
+/* ==========================================================================
+   Dynamic GitHub Pinned Repositories Grid & Cards
+   ========================================================================== */
+.caption-gh-link {
+  color: var(--c-red);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px dashed var(--c-red);
+}
+
+.caption-gh-link:hover {
+  color: var(--c-black);
+  border-bottom-color: var(--c-black);
+}
+
+.pinned-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 820px) {
+  .pinned-repos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: var(--c-white);
+  color: var(--c-black);
+  min-width: 0;
+}
+
+.repo-card.repo-accent-yellow {
+  background: #fffbeb;
+}
+
+.repo-card.repo-accent-cyan {
+  background: #f0faff;
+}
+
+.repo-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.repo-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.repo-index-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--c-black);
+  color: var(--c-yellow);
+  padding: 0.25rem 0.7rem;
+  border-radius: 7px;
+  border: 2px solid var(--c-black);
+}
+
+.repo-stats-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.repo-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--c-bg-cream);
+  color: var(--c-black);
+  border: 2px solid var(--c-black);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.65rem;
+}
+
+.repo-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.05;
+  color: var(--c-black);
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
+.repo-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--c-charcoal);
+}
+
+.repo-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.repo-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--c-black);
+  color: var(--c-white);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--c-black);
+}
+
+.lang-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.repo-topic-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(18, 18, 17, 0.06);
+  color: var(--c-black);
+  border: 1.5px solid var(--c-black);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.repo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 2px dashed rgba(18, 18, 17, 0.14);
+}
+
+.repo-actions .retro-btn {
+  font-size: 1.15rem;
+  padding: 0.4rem 1rem;
+}
+
+/* Neo-Brutalist Wireframe Skeleton Loader */
+.repo-skeleton {
+  border: 3px dashed rgba(18, 18, 17, 0.45);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 230px;
+}
+
+.repo-skeleton:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.skeleton-bar {
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(18, 18, 17, 0.08) 25%, rgba(18, 18, 17, 0.16) 50%, rgba(18, 18, 17, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s infinite linear;
+}
+
+.sk-badge { width: 68px; height: 24px; }
+.sk-title { width: 72%; height: 32px; }
+.sk-line { width: 100%; height: 16px; }
+.sk-line.short { width: 64%; }
+.skeleton-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+}
+.sk-pill { width: 96px; height: 26px; border-radius: 999px; }
+.sk-btn { width: 120px; height: 36px; border-radius: 10px; }
+
+@keyframes skeletonShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.repo-error-card {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--c-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Multiplayer Cursors "Live Building" Overlay & Blueprint States
+   ========================================================================== */
+.mp-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  overflow: hidden;
+}
+
+.mp-actor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate3d(-120px, -120px, 0);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  will-change: transform;
+  opacity: 0;
+}
+
+.mp-actor.is-visible {
+  opacity: 1;
+}
+
+.mp-actor-inner {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  transition: transform 0.14s var(--spring-easing);
+}
+
+.mp-actor.is-clicking .mp-actor-inner {
+  transform: scale(0.84);
+}
+
+.mp-actor.is-idle .mp-actor-inner {
+  animation: mpIdleFloat 3.4s ease-in-out infinite;
+}
+
+.mp-actor-systems.is-idle .mp-actor-inner {
+  animation-delay: -0.9s;
+}
+
+.mp-actor-ui.is-idle .mp-actor-inner {
+  animation-delay: -1.7s;
+}
+
+.mp-actor-foss.is-idle .mp-actor-inner {
+  animation-delay: -2.4s;
+}
+
+@keyframes mpIdleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(5px, -7px, 0); }
+}
+
+.mp-pointer-svg {
+  display: block;
+  filter: drop-shadow(2px 2px 0px #121211);
+  flex-shrink: 0;
+}
+
+.mp-actor-tag {
+  margin-top: 14px;
+  margin-left: -2px;
+  padding: 2px 8px;
+  border: 2px solid #121211;
+  border-radius: 9999px;
+  box-shadow: 2.5px 2.5px 0px #121211;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #121211;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Temporary Corner Selection Frame & Dimension Tag */
+.mp-selection-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 2px solid var(--c-cyan);
+  background: rgba(1, 184, 250, 0.05);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 9989;
+}
+
+.mp-selection-box.active {
+  opacity: 1;
+}
+
+.mp-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--c-white);
+  border: 2px solid var(--c-black);
+}
+
+.mp-handle.tl { top: -5px; left: -5px; }
+.mp-handle.tr { top: -5px; right: -5px; }
+.mp-handle.bl { bottom: -5px; left: -5px; }
+.mp-handle.br { bottom: -5px; right: -5px; }
+
+.mp-dimension-tag {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-cyan);
+  color: var(--c-black);
+  border: 2px solid var(--c-black);
+  box-shadow: 2px 2px 0px var(--c-black);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* Skip Build Button */
+.mp-skip-btn {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 9995;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--c-white);
+  color: var(--c-black);
+  border: 2.5px solid var(--c-black);
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 0px var(--c-black);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring-easing), opacity 0.25s ease, box-shadow 0.2s ease;
+}
+
+.mp-skip-btn:hover {
+  background: var(--c-yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--c-black);
+}
+
+.mp-skip-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+/* Buildable Block States: Blueprint -> Solid */
+[data-build-block] {
+  position: relative;
+}
+
+[data-build-block].build-blueprint {
+  opacity: 0.42;
+  outline: 2.5px dashed rgba(18, 18, 17, 0.5);
+  outline-offset: 4px;
+  box-shadow: none !important;
+  filter: saturate(0.35);
+  overflow: visible !important;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+[data-build-block].build-solid {
+  opacity: 1;
+  outline: 2.5px dashed transparent;
+  outline-offset: 4px;
+  filter: saturate(1);
+  animation: buildSnapPop 0.42s var(--spring-easing);
+}
+
+@keyframes buildSnapPop {
+  0% { transform: scale(0.97); }
+  60% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+.build-corner-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--c-white);
+  border: 2px solid var(--c-black);
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.2s ease;
+}
+
+.build-corner-handle.tl { top: -6px; left: -6px; }
+.build-corner-handle.tr { top: -6px; right: -6px; }
+.build-corner-handle.bl { bottom: -6px; left: -6px; }
+.build-corner-handle.br { bottom: -6px; right: -6px; }
+
+[data-build-block].build-solid > .build-corner-handle {
+  opacity: 0;
+}
+
+@media (max-width: 639px) {
+  .mp-desktop-only {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-cursor-layer,
+  .mp-skip-btn {
+    display: none !important;
+  }
+
+  [data-build-block] {
+    opacity: 1 !important;
+    outline: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  .build-corner-handle {
+    display: none !important;
   }
 }

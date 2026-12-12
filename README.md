@@ -1,6 +1,6 @@
-# ray.dev 2K26 // Personal Portfolio
+# ray.dev // Personal Portfolio
 
-A vibrant, neo-brutalist personal portfolio website for **Anshuman Ray (ray)**, inspired by the high-energy aesthetic of [Diversion 2K26](https://diversion.tech/) and enhanced with fluid Apple/iOS spring animations.
+A vibrant, neo-brutalist personal portfolio website for **Anshuman Ray (ray)**, featuring live GitHub pinned repositories, multiplayer cursor live-building choreography, and fluid Apple/iOS spring animations.
 
 ---
 
