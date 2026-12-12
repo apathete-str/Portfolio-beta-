@@ -1,5 +1,6 @@
 /**
- * iOS Spring Motion, Dynamic GitHub Pinned Repos & Multiplayer Live-Building Choreography
+ * RAY.DEV // Risograph Neo-Brutalist Interactions, Dynamic GitHub Pinned Repos &
+ * Multiplayer Live-Building Cursor Choreography
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 2. Custom Cursor with Spring Physics (Desktops & Laptops)
+  // 2. Custom Interactive Pointer Follower (Desktop Fine Pointers)
   const cursorDot = document.getElementById('cursor-dot');
   const cursorRing = document.getElementById('cursor-ring');
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -27,9 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     const renderCursor = () => {
-      const springFactor = 0.18;
-      ringX += (mouseX - ringX) * springFactor;
-      ringY += (mouseY - ringY) * springFactor;
+      ringX += (mouseX - ringX) * 0.2;
+      ringY += (mouseY - ringY) * 0.2;
       cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       requestAnimationFrame(renderCursor);
     };
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. iOS Floating Dynamic Island Navbar
+  // 3. Floating Dynamic Island Navbar & Mobile Toggle
   const islandNav = document.getElementById('island-nav');
   const islandMenu = document.getElementById('island-menu');
   const menuToggle = document.getElementById('menu-toggle');
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. ScrollSpy with Active Indicator
+  // 4. ScrollSpy Active Section Indicator
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.island-link');
 
@@ -93,15 +93,16 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   window.addEventListener('scroll', updateActiveSection, { passive: true });
 
-  // 5. Interactive Card Spring Tilt on Desktop & Laptops (supports dynamically added cards)
+  // 5. Subtle 3D Card Tilt on Desktop Fine Pointers
   const bindCardTilt = (card) => {
     if (!isFinePointer || card.dataset.tiltBound === 'true') return;
     card.dataset.tiltBound = 'true';
     let isHovered = false;
 
     card.addEventListener('mouseenter', () => {
+      if (card.classList.contains('build-blueprint')) return;
       isHovered = true;
-      card.style.transition = 'transform 0.1s ease-out, box-shadow 0.25s var(--spring-easing)';
+      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s var(--ease-spring)';
     });
 
     card.addEventListener('mousemove', (e) => {
@@ -109,31 +110,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = card.getBoundingClientRect();
       const deltaX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
       const deltaY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-      const rotateX = deltaY * -4;
-      const rotateY = deltaX * 4;
-      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      const rotateX = deltaY * -3.5;
+      const rotateY = deltaX * 3.5;
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate(-2px, -2px)`;
     });
 
     card.addEventListener('mouseleave', () => {
       isHovered = false;
-      card.style.transition = 'transform 0.5s var(--spring-easing), box-shadow 0.5s var(--spring-easing)';
+      card.style.transition = '';
       card.style.transform = '';
     });
   };
 
   document.querySelectorAll('.retro-card:not(.repo-skeleton)').forEach(bindCardTilt);
 
-  // 6. Tactile Button Tap Effect
-  document.addEventListener('mousedown', (e) => {
-    const btn = e.target.closest('.retro-btn, .social-chip, .social-tile-btn');
-    if (btn) btn.style.transform = 'scale(0.96) translate(2px, 2px)';
-  });
-  document.addEventListener('mouseup', (e) => {
-    const btn = e.target.closest('.retro-btn, .social-chip, .social-tile-btn');
-    if (btn) btn.style.transform = '';
-  });
-
-  // 7. iOS Spring Toast & Copy to Clipboard
+  // 6. Toast Notification & Email Clipboard Copy
   const copyBtn = document.getElementById('copy-email-btn');
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-message');
@@ -171,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 8. Multiplayer Cursors "Live Building" Choreography
+  // 7. Multiplayer Cursors "Live Building" Choreography
   // =========================================================================
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cursorLayer = document.getElementById('mp-cursor-layer');
@@ -184,6 +175,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let isSkipped = prefersReducedMotion;
   let activeSelectionTarget = null;
   let selectionHideTimer = null;
+  let idleParkTimer = null;
+  let activeAssemblyCount = 0;
+  let syncRafPending = false;
 
   const getActiveActors = () => {
     const isMobile = window.innerWidth < 640;
@@ -216,6 +210,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-build-block]').forEach(prepareBlock);
 
+  const getCornerViewportPos = (block, cornerIdx) => {
+    const rect = block.getBoundingClientRect();
+    // Pick distinct corners (top-right, bottom-right, top-left, bottom-left)
+    const corners = [
+      { x: rect.right - 6, y: rect.top + 4 },
+      { x: rect.right - 6, y: rect.bottom - 6 },
+      { x: rect.left + 4, y: rect.top + 4 },
+      { x: rect.left + 4, y: rect.bottom - 6 },
+    ];
+    const chosen = corners[cornerIdx % corners.length];
+    return {
+      x: Math.max(8, Math.min(window.innerWidth - 104, chosen.x)),
+      y: Math.max(8, Math.min(window.innerHeight - 40, chosen.y)),
+    };
+  };
+
   const updateSelectionBoxPosition = () => {
     if (!selectionBox || !activeSelectionTarget || !selectionBox.classList.contains('active')) return;
     const rect = activeSelectionTarget.getBoundingClientRect();
@@ -227,37 +237,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const syncTrackedActors = () => {
+    syncRafPending = false;
+    updateSelectionBoxPosition();
+    if (isSkipped) return;
+    allActors.forEach((actor) => {
+      if (!actor._target) return;
+      const { block, cornerIdx } = actor._target;
+      const pos = getCornerViewportPos(block, cornerIdx);
+      actor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+    });
+  };
+
+  const scheduleViewportSync = () => {
+    if (syncRafPending) return;
+    syncRafPending = true;
+    requestAnimationFrame(syncTrackedActors);
+  };
+
   const showSelectionBox = (block) => {
     if (!selectionBox || isSkipped) return;
     activeSelectionTarget = block;
-    updateSelectionBoxPosition();
     selectionBox.classList.add('active');
+    updateSelectionBoxPosition();
     clearTimeout(selectionHideTimer);
     selectionHideTimer = setTimeout(() => {
       selectionBox.classList.remove('active');
       activeSelectionTarget = null;
-    }, 260);
+    }, 240);
   };
 
-  const moveActorTo = (actor, x, y) => {
-    const clampedX = Math.max(12, Math.min(window.innerWidth - 96, x));
-    const clampedY = Math.max(12, Math.min(window.innerHeight - 44, y));
+  const moveActorToBlockCorner = (actor, block, cornerIdx) => {
+    actor._target = { block, cornerIdx };
+    const pos = getCornerViewportPos(block, cornerIdx);
     actor.classList.remove('is-idle');
     actor.classList.add('is-visible');
-    actor.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0)`;
+    actor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
   };
 
   const parkActorsIdle = (actors) => {
-    if (isSkipped) return;
+    if (isSkipped || activeAssemblyCount > 0) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const corners = [
-      { x: Math.max(20, vw * 0.06), y: Math.max(90, vh * 0.22) },
-      { x: Math.min(vw - 120, vw * 0.86), y: Math.max(100, vh * 0.25) },
-      { x: Math.max(24, vw * 0.08), y: Math.min(vh - 90, vh * 0.78) },
-      { x: Math.min(vw - 120, vw * 0.84), y: Math.min(vh - 95, vh * 0.76) },
+      { x: Math.max(16, vw * 0.05), y: Math.max(88, vh * 0.22) },
+      { x: Math.min(vw - 116, vw * 0.87), y: Math.max(96, vh * 0.24) },
+      { x: Math.max(18, vw * 0.06), y: Math.min(vh - 88, vh * 0.78) },
+      { x: Math.min(vw - 116, vw * 0.85), y: Math.min(vh - 92, vh * 0.76) },
     ];
     actors.forEach((actor, idx) => {
+      actor._target = null;
       const pos = corners[idx % corners.length];
       actor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
       actor.classList.add('is-visible', 'is-idle');
@@ -278,37 +307,46 @@ document.addEventListener('DOMContentLoaded', () => {
       return Promise.resolve();
     }
 
+    clearTimeout(idleParkTimer);
+    activeAssemblyCount += 1;
+
     const actors = getActiveActors();
-    const stepMs = options.stepMs || 260;
-    const arriveMs = options.arriveMs || 300;
-    const totalDuration = pending.length * stepMs + arriveMs + 220;
+    const stepMs = options.stepMs ?? 65;
+    const arriveMs = options.arriveMs ?? 360;
+    const clickMs = options.clickMs ?? 140;
+    const totalDuration = (pending.length - 1) * stepMs + arriveMs + clickMs + 160;
 
     pending.forEach((block, index) => {
       const actor = actors[index % actors.length];
+      const cornerIdx = index % 4;
       const dispatchDelay = index * stepMs;
 
       setTimeout(() => {
         if (isSkipped || block.classList.contains('build-solid')) return;
-        const rect = block.getBoundingClientRect();
-        const targetX = rect.left + Math.min(rect.width * 0.72, Math.max(24, rect.width - 40));
-        const targetY = rect.top + Math.min(rect.height * 0.35, 64);
-        moveActorTo(actor, targetX, targetY);
+        moveActorToBlockCorner(actor, block, cornerIdx);
 
         setTimeout(() => {
           if (isSkipped) return;
           actor.classList.add('is-clicking');
           showSelectionBox(block);
+
           setTimeout(() => {
             actor.classList.remove('is-clicking');
+            actor._target = null;
             snapBlockSolid(block);
-          }, 150);
+          }, clickMs);
         }, arriveMs);
       }, dispatchDelay);
     });
 
     return new Promise((resolve) => {
       setTimeout(() => {
-        if (!isSkipped) parkActorsIdle(actors);
+        activeAssemblyCount = Math.max(0, activeAssemblyCount - 1);
+        if (!isSkipped && activeAssemblyCount === 0) {
+          idleParkTimer = setTimeout(() => {
+            parkActorsIdle(getActiveActors());
+          }, 120);
+        }
         resolve();
       }, totalDuration);
     });
@@ -316,11 +354,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const skipAllBuilds = () => {
     isSkipped = true;
+    clearTimeout(idleParkTimer);
+    clearTimeout(selectionHideTimer);
+    activeAssemblyCount = 0;
     document.querySelectorAll('[data-build-block]').forEach(snapBlockSolid);
     if (selectionBox) selectionBox.classList.remove('active');
     if (skipBtn) skipBtn.classList.add('is-hidden');
     if (cursorLayer) {
-      allActors.forEach((a) => a.classList.remove('is-visible', 'is-idle', 'is-clicking'));
+      allActors.forEach((a) => {
+        a._target = null;
+        a.classList.remove('is-visible', 'is-idle', 'is-clicking');
+      });
     }
   };
 
@@ -332,36 +376,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  window.addEventListener('scroll', updateSelectionBoxPosition, { passive: true });
+  window.addEventListener('scroll', scheduleViewportSync, { passive: true });
   window.addEventListener('resize', () => {
-    updateSelectionBoxPosition();
-    if (!isSkipped) {
+    scheduleViewportSync();
+    if (!isSkipped && activeAssemblyCount === 0) {
       parkActorsIdle(getActiveActors());
     }
   }, { passive: true });
 
-  // Stage 1: Initial Hero Assembly (~1.8s - 2.1s)
+  // Stage 1: Hero Assembly (~1.8s) after initial paint so glides always animate visibly
   if (!prefersReducedMotion) {
     const actors = getActiveActors();
+    const startPositions = [
+      { x: 20, y: 76 },
+      { x: Math.max(20, window.innerWidth - 116), y: 84 },
+      { x: 24, y: Math.max(120, window.innerHeight - 96) },
+      { x: Math.max(24, window.innerWidth - 124), y: Math.max(120, window.innerHeight - 104) },
+    ];
     actors.forEach((actor, idx) => {
-      const startPositions = [
-        { x: 24, y: 72 },
-        { x: window.innerWidth - 110, y: 80 },
-        { x: 36, y: window.innerHeight - 80 },
-        { x: window.innerWidth - 120, y: window.innerHeight - 90 },
-      ];
       const p = startPositions[idx % startPositions.length];
       actor.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
       actor.classList.add('is-visible');
     });
 
-    const heroBlocks = Array.from(document.querySelectorAll('#hero [data-build-block]'));
-    builtSections.add('hero');
-    assembleBlocks(heroBlocks, { stepMs: 240, arriveMs: 280 }).then(() => {
-      if (skipBtn) skipBtn.classList.add('is-hidden');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (isSkipped) return;
+        const heroBlocks = Array.from(document.querySelectorAll('#hero [data-build-block]'));
+        builtSections.add('hero');
+        assembleBlocks(heroBlocks, { stepMs: 240, arriveMs: 380, clickMs: 140 }).then(() => {
+          if (skipBtn) skipBtn.classList.add('is-hidden');
+        });
+      });
     });
 
-    // Stage 2: Scroll-Triggered Section Building (fire once per section)
+    // Stage 2: Scroll-Triggered Section Building (threshold: 0.05, fire once per section)
     const targetSections = document.querySelectorAll('section[id]:not(#hero)');
     if ('IntersectionObserver' in window) {
       const sectionObserver = new IntersectionObserver(
@@ -374,10 +423,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (builtSections.has(secId)) return;
             builtSections.add(secId);
             const blocks = Array.from(sec.querySelectorAll('[data-build-block]'));
-            assembleBlocks(blocks, { stepMs: 210, arriveMs: 260 });
+            assembleBlocks(blocks, { stepMs: 65, arriveMs: 340, clickMs: 130 });
           });
         },
-        { threshold: 0.18 }
+        { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
       );
       targetSections.forEach((sec) => sectionObserver.observe(sec));
     } else {
@@ -388,10 +437,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 9. Dynamic GitHub Pinned Repositories Loader
+  // 8. Dynamic GitHub Pinned Repositories Loader
   // =========================================================================
   const reposGrid = document.getElementById('pinned-repos-grid');
   const GITHUB_USERNAME = 'apathete-str';
+  const ACCENT_CYCLE = ['yellow', 'mint', 'rose', 'cyan'];
   const LANGUAGE_COLORS = {
     'C': '#555555',
     'C++': '#f34b7d',
@@ -417,15 +467,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const createRepoCardElement = (repo, index) => {
     const card = document.createElement('article');
-    const accentClasses = ['', 'repo-accent-yellow', '', 'repo-accent-cyan'];
-    const accent = accentClasses[index % accentClasses.length];
-    card.className = `retro-card repo-card ${accent}`.trim();
+    card.className = 'retro-card repo-card';
+    card.setAttribute('data-accent', ACCENT_CYCLE[index % ACCENT_CYCLE.length]);
     card.setAttribute('data-build-block', 'projects');
 
     const indexLabel = String(index + 1).padStart(2, '0');
     const langHtml = repo.primaryLanguage
       ? `<span class="repo-lang-pill">
-           <span class="lang-dot" style="background-color: ${escapeHtml(repo.primaryLanguage.color || '#30302d')};"></span>
+           <span class="lang-dot" style="background-color: ${escapeHtml(repo.primaryLanguage.color || '#18181B')};"></span>
            <span>${escapeHtml(repo.primaryLanguage.name)}</span>
          </span>`
       : '';
@@ -495,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
         stargazerCount: r.stargazers_count || 0,
         forkCount: r.forks_count || 0,
         primaryLanguage: r.language
-          ? { name: r.language, color: LANGUAGE_COLORS[r.language] || '#30302d' }
+          ? { name: r.language, color: LANGUAGE_COLORS[r.language] || '#18181B' }
           : null,
         topics: Array.isArray(r.topics) ? r.topics.slice(0, 4) : [],
       }));
@@ -555,8 +604,16 @@ document.addEventListener('DOMContentLoaded', () => {
       return card;
     });
 
-    if (isSkipped || builtSections.has('projects')) {
-      assembleBlocks(cards, { stepMs: 170, arriveMs: 220 });
+    const projectsSec = document.getElementById('projects');
+    const secRect = projectsSec ? projectsSec.getBoundingClientRect() : null;
+    const isProjectsVisible = secRect ? (secRect.top < window.innerHeight * 0.95 && secRect.bottom > 0) : false;
+
+    if (isSkipped || builtSections.has('projects') || isProjectsVisible) {
+      builtSections.add('projects');
+      const sectionBlocks = projectsSec
+        ? Array.from(projectsSec.querySelectorAll('[data-build-block]'))
+        : cards;
+      assembleBlocks(sectionBlocks, { stepMs: 65, arriveMs: 340, clickMs: 130 });
     }
   }
 
